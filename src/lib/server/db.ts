@@ -1,9 +1,14 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { env } from '$env/dynamic/private';
 import type { Project, Feedback, FeedbackCategory, FeedbackSeverity, ApprovalStatus } from '$lib/types';
 
+let _supabase: SupabaseClient | null = null;
+
 function getSupabase() {
-	return createClient(env.SUPABASE_URL!, env.SUPABASE_SERVICE_KEY!);
+	if (!_supabase) {
+		_supabase = createClient(env.SUPABASE_URL!, env.SUPABASE_SERVICE_KEY!);
+	}
+	return _supabase;
 }
 
 // --- Projects ---
@@ -15,6 +20,18 @@ export async function listProjects(): Promise<Project[]> {
 		.order('name');
 	if (error) throw error;
 	return data as Project[];
+}
+
+export async function listProjectsWithCounts(): Promise<{ project: Project; feedbackCount: number }[]> {
+	const { data, error } = await getSupabase()
+		.from('projects')
+		.select('*, feedback(count)')
+		.order('name');
+	if (error) throw error;
+	return (data ?? []).map((row: any) => ({
+		project: { ...row, feedback: undefined } as Project,
+		feedbackCount: row.feedback?.[0]?.count ?? 0
+	}));
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {

@@ -1,0 +1,139 @@
+:root {
+	--bg: #0a0a0a;
+	--bg-card: #141414;
+	--bg-card-hover: #1a1a1a;
+	--bg-input: #1a1a1a;
+	--border: #2a2a2a;
+	--border-focus: #3b82f6;
+	--text: #e5e5e5;
+	--text-muted: #737373;
+	--text-heading: #fafafa;
+	--accent: #3b82f6;
+	--accent-hover: #2563eb;
+	--success: #22c55e;
+	--warning: #eab308;
+	--danger: #ef4444;
+	--info: #3b82f6;
+
+	--radius: 8px;
+	--radius-lg: 12px;
+	--font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-mono: 'SF Mono', 'Fira Code', monospace;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: var(--font);
+	background: var(--bg);
+	color: var(--text);
+	line-height: 1.6;
+	min-height: 100vh;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+
+button {
+	cursor: pointer;
+	font-family: var(--font);
+}
+
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+/* Form elements */
+input,
+textarea,
+select {
+	font-family: var(--font);
+	font-size: 0.95rem;
+	background: var(--bg-input);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	color: var(--text);
+	padding: 0.6rem 0.8rem;
+	width: 100%;
+	transition: border-color 0.15s;
+}
+input:focus,
+textarea:focus,
+select:focus {
+	outline: none;
+	border-color: var(--border-focus);
+}
+textarea {
+	resize: vertical;
+	min-height: 120px;
+}
+select {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23737373' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.8rem center;
+	padding-right: 2rem;
+}
+
+label {
+	display: block;
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: var(--text-muted);
+	margin-bottom: 0.35rem;
+}
+
+/* Buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.55rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	border: none;
+	border-radius: var(--radius);
+	transition: background 0.15s, opacity 0.15s;
+}
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+.btn-primary {
+	background: var(--accent);
+	color: white;
+}
+.btn-primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+.btn-ghost {
+	background: transparent;
+	color: var(--text-muted);
+	border: 1px solid var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+	background: var(--bg-card-hover);
+	color: var(--text);
+}
+.btn-danger {
+	background: var(--danger);
+	color: white;
+}
+.btn-danger:hover:not(:disabled) {
+	opacity: 0.85;
+}
+.btn-sm {
+	padding: 0.35rem 0.7rem;
+	font-size: 0.8rem;
+}
